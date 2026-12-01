@@ -1,0 +1,6 @@
+allowBuilds:
+  esbuild: true
+  vue-demi: true
+
+patchedDependencies:
+  reka-ui@2.8.0: patches/reka-ui@2.8.0.patch

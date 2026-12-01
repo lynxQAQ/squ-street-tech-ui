@@ -1,0 +1,11 @@
+node_modules/
+dist/
+storybook-static/
+artifacts/
+examples/installed/dist/
+examples/installed/node_modules/
+examples/installed/pnpm-lock.yaml
+examples/installed/package-lock.json
+examples/installed/yarn.lock
+examples/installed/.yarn/
+*.local

@@ -1,0 +1,126 @@
+@layer components {
+  .st-button-group {
+    /* Extend only the outer faces. The wrapper clips their ends into true, upright semicircles. */
+    --bleed: calc(var(--st-group-height) * var(--st-group-shear) + 2px);
+    display: flex;
+    width: 100%;
+    min-width: 0;
+    overflow-x: auto;
+    scrollbar-width: thin;
+    filter: drop-shadow(0 3px 2px rgb(0 0 0 / 14%));
+  }
+  .st-group-cell {
+    --start: calc(var(--st-group-gap) / 2);
+    --end: var(--start);
+    --over-start: var(--bleed);
+    --over-end: var(--bleed);
+    container-type: inline-size;
+    position: relative;
+    min-width: var(--st-group-min-width, 44px);
+    height: var(--st-group-height);
+    pointer-events: none;
+  }
+  .st-group-cell:first-child {
+    --start: calc(-1 * var(--bleed));
+    --end: calc(var(--st-group-gap) / 2);
+    --pad-start: var(--bleed);
+    --over-start: 0px;
+    --cap-start: var(--st-group-radius, 999px);
+  }
+  .st-group-cell:last-child {
+    --end: calc(-1 * var(--bleed));
+    --pad-end: var(--bleed);
+    --over-end: 0px;
+    --cap-end: var(--st-group-radius, 999px);
+  }
+  .st-group-cell__clip {
+    position: absolute;
+    inset-block: 0;
+    inset-inline: calc(-1 * var(--over-start)) calc(-1 * var(--over-end));
+    overflow: hidden;
+    border-start-start-radius: var(--cap-start, 0px);
+    border-end-start-radius: var(--cap-start, 0px);
+    border-start-end-radius: var(--cap-end, 0px);
+    border-end-end-radius: var(--cap-end, 0px);
+  }
+  .st-group-key {
+    position: absolute;
+    inset-block: 0;
+    inset-inline: calc(var(--start) + var(--over-start)) calc(var(--end) + var(--over-end));
+    /* Buttons have intrinsic sizing. Set width explicitly to fill the slanted face. */
+    width: calc(100% - var(--start) - var(--end) - var(--over-start) - var(--over-end));
+    isolation: isolate;
+    overflow: hidden;
+    padding-block: 0;
+    padding-inline: calc(8px + var(--pad-start, 0px)) calc(8px + var(--pad-end, 0px));
+    border: 0;
+    border-radius: var(--st-group-joint-radius, 4px);
+    background: var(--st-group-fill, var(--st-panel));
+    color: var(--st-group-ink, var(--st-text));
+    font: inherit;
+    font-weight: 700;
+    transform: skewX(calc(-1 * var(--st-group-angle)));
+    cursor: pointer;
+    pointer-events: auto;
+  }
+  .st-group-key[data-variant="primary"] {
+    --st-group-fill: var(--st-accent);
+    --st-group-ink: var(--st-on-accent);
+  }
+  output.st-group-key {
+    pointer-events: none;
+    cursor: default;
+  }
+  .st-group-key > .st-texture-layer { z-index: -1; }
+  .st-group-key__content {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 100%;
+    min-width: 0;
+    transform: skewX(var(--st-group-angle));
+  }
+  .st-group-key__label-clip {
+    --label-ink-padding: 0.25em;
+    min-width: 0;
+    /* Give glyphs room to overhang without reducing the space available for text. */
+    margin: calc(-1 * var(--label-ink-padding));
+    padding: var(--label-ink-padding);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .st-group-key__content :where(.iconfont, svg, [role="img"]) {
+    font-weight: var(--st-group-icon-weight, 400);
+  }
+  .st-group-key[data-mark] {
+    font-family: 'Inter', system-ui, sans-serif;
+    font-size: clamp(1rem, 9cqi, calc(var(--st-group-height) * .34));
+    font-style: italic;
+    font-weight: 850;
+  }
+  .st-group-key[data-mark] .st-group-key__content {
+    justify-content: space-between;
+    padding-inline: clamp(2px, 4%, 14px);
+  }
+  .st-group-key[data-mark] .st-group-key__label-clip {
+    margin-inline: 0;
+  }
+  .st-group-key[data-mark] .st-group-key__content::after {
+    content: '';
+    flex: 0 0 4px;
+    height: 48%;
+    border-radius: 999px;
+    background: currentColor;
+    opacity: .14;
+    transform: skewX(calc(-1 * var(--st-group-angle)));
+  }
+  .st-group-key:focus-visible { outline: 2px solid var(--st-accent); outline-offset: -3px; }
+  .st-group-key[data-variant="primary"]:focus-visible { outline-color: currentColor; }
+  .st-group-key:disabled { opacity: .45; cursor: not-allowed; }
+  @media (hover: hover) {
+    .st-group-key:not(:disabled):hover { box-shadow: inset 0 0 0 100vmax rgb(128 128 128 / 10%); }
+  }
+  .st-group-key:not(:disabled):active { box-shadow: inset 0 0 0 100vmax rgb(128 128 128 / 20%); }
+}

@@ -1,0 +1,47 @@
+@layer components {
+  /* Shared palette and geometry. Override --st-radius on a theme or an individual control. */
+  .st-theme,
+  :where(.st-theme-fallback):not(:where(.st-theme *, .st-theme-fallback *)) {
+    --st-bg: #0b0c0f;
+    --st-panel: #151619;
+    --st-raised: #222428;
+    --st-text: #f3f4f5;
+    --st-muted: #a4a7ab;
+    --st-line: color-mix(in srgb, var(--st-text) 24%, var(--st-panel));
+    --st-line-bright: color-mix(in srgb, var(--st-text) 54%, var(--st-panel));
+    --st-accent: #00ffa3;
+    --st-accent-muted: #00754b;
+    --st-on-accent: #0a100c;
+    --st-danger: #ff735e;
+    --st-warning: #ffc343;
+    --st-success: #50e9a0;
+    --st-radius: 12px;
+    --st-cut: 7px; /* Explicit polygon contours only. */
+    --st-face: color-mix(in srgb, var(--st-raised) 93%, var(--st-text));
+    --st-edge: color-mix(in srgb, var(--st-raised) 85%, var(--st-text));
+    --st-key-fill: linear-gradient(175deg, var(--st-face), var(--st-raised));
+    --st-key-light: inset 0 1px rgb(255 255 255 / 5%);
+    --st-line-width: 1px;
+    --st-shadow: 0 2px 3px rgb(0 0 0 / 17%);
+    --st-height-xs: 24px;
+    --st-height-sm: 32px;
+    --st-height-compact: 36px;
+    --st-height-md: 40px;
+    --st-height-lg: 48px;
+    --st-height-xl: 56px;
+    --st-height-2xl: 60px;
+
+    color: var(--st-text);
+    font-family: inherit;
+  }
+
+  .st-theme[data-st-preset="acid"] {
+    --st-accent: #c7fa24;
+    --st-accent-muted: #759419;
+    --st-on-accent: #151a09;
+  }
+}
+
+@layer components {
+  .st-icon { display: inline-block; flex: none; inline-size: 1em; block-size: 1em; vertical-align: middle; }
+}

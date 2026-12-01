@@ -1,0 +1,15 @@
+@layer street-tech-theme, components, street-tech-utilities;
+@import "tailwindcss/theme.css" layer(street-tech-theme);
+@import "tailwindcss/utilities.css" layer(street-tech-utilities) source(none);
+@source "../";
+
+@theme inline {
+  --color-background: var(--st-bg, #0b0c0f);
+  --color-foreground: var(--st-text, #f3f4f5);
+  --color-muted: var(--st-raised, #222428);
+  --color-muted-foreground: var(--st-muted, #a4a7ab);
+  --color-primary: var(--st-accent, #00ffa3);
+  --color-ring: var(--st-accent, #00ffa3);
+  --color-border: var(--st-line, #484a4f);
+  --color-input: var(--st-line, #484a4f);
+}

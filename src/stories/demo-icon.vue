@@ -1,0 +1,66 @@
+<script setup lang="ts">
+import type { Component } from 'vue'
+import { AlignCenter, AlignLeft, AlignRight, AudioWaveform, Bell, Bolt, BookOpen, Box, Check, ChevronRight, ChevronsRight, CircleUser, Compass, Crown, Disc3, Eye, FlaskConical, Folder, Gamepad2, Heart, House, IdCard, Image, Info, LayoutGrid, Lightbulb, Link2Off, Lock, Maximize2, MessageCircle, Minus, Mouse, Orbit, PackageOpen, Pause, Pencil, Play, Plus, Repeat, Rewind, RotateCcw, Save, Search, Settings, ShoppingBag, Shuffle, Sparkles, Star, Target, Upload, Users, VolumeX, X, Zap } from '@lucide/vue'
+
+defineProps<{ name?: string }>()
+const icons: Record<string, Component> = {
+  'align-center': AlignCenter,
+  'align-left': AlignLeft,
+  'align-right': AlignRight,
+  'audio-waveform': AudioWaveform,
+  'bell': Bell,
+  'bolt': Bolt,
+  'book-open': BookOpen,
+  'box': Box,
+  'check': Check,
+  'chevron-right': ChevronRight,
+  'chevrons-right': ChevronsRight,
+  'circle-user': CircleUser,
+  'compass': Compass,
+  'crown': Crown,
+  'disc3': Disc3,
+  'eye': Eye,
+  'flask-conical': FlaskConical,
+  'folder': Folder,
+  'gamepad2': Gamepad2,
+  'heart': Heart,
+  'house': House,
+  'id-card': IdCard,
+  'image': Image,
+  'info': Info,
+  'layout-grid': LayoutGrid,
+  'lightbulb': Lightbulb,
+  'link2-off': Link2Off,
+  'lock': Lock,
+  'maximize2': Maximize2,
+  'message-circle': MessageCircle,
+  'minus': Minus,
+  'mouse': Mouse,
+  'orbit': Orbit,
+  'package-open': PackageOpen,
+  'pause': Pause,
+  'pencil': Pencil,
+  'play': Play,
+  'plus': Plus,
+  'repeat': Repeat,
+  'rewind': Rewind,
+  'rotate-ccw': RotateCcw,
+  'save': Save,
+  'search': Search,
+  'settings': Settings,
+  'shopping-bag': ShoppingBag,
+  'shuffle': Shuffle,
+  'sparkles': Sparkles,
+  'star': Star,
+  'target': Target,
+  'upload': Upload,
+  'users': Users,
+  'volume-x': VolumeX,
+  'x': X,
+  'zap': Zap,
+}
+</script>
+
+<template>
+  <component :is="icons[name ?? ''] ?? Info" class="st-icon" aria-hidden="true" />
+</template>

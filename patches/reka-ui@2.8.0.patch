@@ -1,0 +1,100 @@
+diff --git a/dist/Slider/SliderRoot.cjs b/dist/Slider/SliderRoot.cjs
+index 9b0da363f6d818bb105e89dd63cf705df9e5a858..a1cd6390d2c8bf039a17e689e1ce18f882477ceb 100644
+--- a/dist/Slider/SliderRoot.cjs
++++ b/dist/Slider/SliderRoot.cjs
+@@ -119,7 +119,7 @@ var SliderRoot_vue_vue_type_script_setup_true_lang_default = /* @__PURE__ */ (0,
+ 			if (hasChanged) emits("valueCommit", (0, vue.toRaw)(currentModelValue.value));
+ 		}
+ 		function updateValues(value, atIndex, { commit } = { commit: false }) {
+-			const decimalCount = require_Slider_utils.getDecimalCount(step.value);
++			const decimalCount = Math.max(require_Slider_utils.getDecimalCount(step.value), require_Slider_utils.getDecimalCount(min.value));
+ 			const snapToStep = require_Slider_utils.roundValue(Math.round((value - min.value) / step.value) * step.value + min.value, decimalCount);
+ 			const nextValue = require_shared_clamp.clamp(snapToStep, min.value, max.value);
+ 			const nextValues = require_Slider_utils.getNextSortedValues(currentModelValue.value, nextValue, atIndex);
+diff --git a/dist/Slider/SliderRoot.js b/dist/Slider/SliderRoot.js
+index 211c4fb03904bcd039411df1812df17be7dfb3fa..c046bec363e8ea25208aaeb0d0faa3b1b0011a48 100644
+--- a/dist/Slider/SliderRoot.js
++++ b/dist/Slider/SliderRoot.js
+@@ -118,7 +118,7 @@ var SliderRoot_vue_vue_type_script_setup_true_lang_default = /* @__PURE__ */ def
+ 			if (hasChanged) emits("valueCommit", toRaw(currentModelValue.value));
+ 		}
+ 		function updateValues(value, atIndex, { commit } = { commit: false }) {
+-			const decimalCount = getDecimalCount(step.value);
++			const decimalCount = Math.max(getDecimalCount(step.value), getDecimalCount(min.value));
+ 			const snapToStep = roundValue(Math.round((value - min.value) / step.value) * step.value + min.value, decimalCount);
+ 			const nextValue = clamp(snapToStep, min.value, max.value);
+ 			const nextValues = getNextSortedValues(currentModelValue.value, nextValue, atIndex);
+diff --git a/dist/Slider/utils.cjs b/dist/Slider/utils.cjs
+index db48205d8088b135700b81c37850e9cb37cf69bb..5b381918c4ab9aa21faade23a33a34d9cfb12e31 100644
+--- a/dist/Slider/utils.cjs
++++ b/dist/Slider/utils.cjs
+@@ -83,11 +83,13 @@ function linearScale(input, output) {
+ 	};
+ }
+ function getDecimalCount(value) {
+-	return (String(value).split(".")[1] || "").length;
++	const [coefficient = "", exponent = "0"] = String(value).split("e");
++	return Math.max(0, (coefficient.split(".")[1] || "").length - Number(exponent));
+ }
+ function roundValue(value, decimalCount) {
+ 	const rounder = 10 ** decimalCount;
+-	return Math.round(value * rounder) / rounder;
++	const scaled = value * rounder;
++	return Number.isFinite(scaled) ? Math.round(scaled) / rounder : value;
+ }
+ const PAGE_KEYS = ["PageUp", "PageDown"];
+ const ARROW_KEYS = [
+diff --git a/dist/Slider/utils.js b/dist/Slider/utils.js
+index a731aede755211885d347e0bc6d17242dea32212..27e9082d8312e4c4d43c441efb035504a71c028a 100644
+--- a/dist/Slider/utils.js
++++ b/dist/Slider/utils.js
+@@ -83,11 +83,13 @@ function linearScale(input, output) {
+ 	};
+ }
+ function getDecimalCount(value) {
+-	return (String(value).split(".")[1] || "").length;
++	const [coefficient = "", exponent = "0"] = String(value).split("e");
++	return Math.max(0, (coefficient.split(".")[1] || "").length - Number(exponent));
+ }
+ function roundValue(value, decimalCount) {
+ 	const rounder = 10 ** decimalCount;
+-	return Math.round(value * rounder) / rounder;
++	const scaled = value * rounder;
++	return Number.isFinite(scaled) ? Math.round(scaled) / rounder : value;
+ }
+ const PAGE_KEYS = ["PageUp", "PageDown"];
+ const ARROW_KEYS = [
+diff --git a/src/Slider/SliderRoot.vue b/src/Slider/SliderRoot.vue
+index b58b4fe3ab875e67ab8b8d1baec8c46b6cf5d00b..46091f7794c4836995ef91f5896cb7b2529243dc 100644
+--- a/src/Slider/SliderRoot.vue
++++ b/src/Slider/SliderRoot.vue
+@@ -134,7 +134,7 @@ function handleSlideEnd() {
+ }
+ 
+ function updateValues(value: number, atIndex: number, { commit } = { commit: false }) {
+-  const decimalCount = getDecimalCount(step.value)
++  const decimalCount = Math.max(getDecimalCount(step.value), getDecimalCount(min.value))
+   const snapToStep = roundValue(Math.round((value - min.value) / step.value) * step.value + min.value, decimalCount)
+   const nextValue = clamp(snapToStep, min.value, max.value)
+ 
+diff --git a/src/Slider/utils.ts b/src/Slider/utils.ts
+index 4daf28c7eb33ffad51dae70ab2b409838cf6d19c..6b875d91dfde946d15ae7c0e6900597c70491ec6 100644
+--- a/src/Slider/utils.ts
++++ b/src/Slider/utils.ts
+@@ -113,12 +113,14 @@ export function linearScale(input: readonly [number, number], output: readonly [
+ }
+ 
+ export function getDecimalCount(value: number) {
+-  return (String(value).split('.')[1] || '').length
++  const [coefficient = '', exponent = '0'] = String(value).split('e')
++  return Math.max(0, (coefficient.split('.')[1] || '').length - Number(exponent))
+ }
+ 
+ export function roundValue(value: number, decimalCount: number) {
+   const rounder = 10 ** decimalCount
+-  return Math.round(value * rounder) / rounder
++  const scaled = value * rounder
++  return Number.isFinite(scaled) ? Math.round(scaled) / rounder : value
+ }
+ 
+ export type Direction = 'ltr' | 'rtl'

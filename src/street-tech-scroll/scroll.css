@@ -1,0 +1,102 @@
+@layer components {
+  .st-scroll {
+    --rail-size: 14px;
+    --thumb: var(--st-scroll-thumb, var(--st-line-bright));
+    --track: var(--st-raised);
+    display: flex;
+    flex-direction: column;
+    min-inline-size: 0;
+    min-block-size: 0;
+    overflow: hidden;
+  }
+  .st-scroll__viewport {
+    flex: 1 1 auto;
+    min-inline-size: 0;
+    min-block-size: 0;
+    overscroll-behavior: contain;
+  }
+  .st-scroll__viewport[data-st-scroll-fade="true"] {
+    -webkit-mask-image: linear-gradient(to bottom, black calc(100% - min(45%, var(--st-scroll-fade-size))), transparent);
+    mask-image: linear-gradient(to bottom, black calc(100% - min(45%, var(--st-scroll-fade-size))), transparent);
+  }
+  .st-scroll__viewport:focus-visible {
+    outline: 2px solid var(--st-accent);
+    outline-offset: -2px;
+  }
+  .st-scroll__content { display: flow-root; }
+  .st-scroll:has(> .st-scroll__rail[data-orientation="vertical"]) > .st-scroll__viewport {
+    margin-inline-end: calc(var(--rail-size) + var(--st-scroll-gap, 2px));
+  }
+  .st-scroll:has(> .st-scroll__rail[data-orientation="horizontal"]) > .st-scroll__viewport {
+    margin-block-end: calc(var(--rail-size) + var(--st-scroll-gap, 2px));
+  }
+  .st-scroll__rail {
+    --thumb-fill: var(--thumb);
+    --track-fill: var(--track);
+    --track-width: 3px;
+    --thumb-width: 5px;
+    --track-offset: calc((var(--rail-size) - var(--track-width)) / 2);
+    --thumb-offset: calc((var(--rail-size) - var(--thumb-width)) / 2);
+    z-index: 1;
+    display: flex;
+    touch-action: none;
+    user-select: none;
+  }
+  .st-scroll__rail[data-orientation="vertical"] {
+    --along: to bottom;
+    --across: to right;
+    --track-inset: 2px var(--track-offset);
+    --thumb-inset: 0 var(--thumb-offset);
+    width: var(--rail-size);
+    padding-block: 2px;
+  }
+  .st-scroll__rail[data-orientation="horizontal"] {
+    --along: to right;
+    --across: to bottom;
+    --track-inset: var(--track-offset) 2px;
+    --thumb-inset: var(--thumb-offset) 0;
+    flex-direction: column;
+    height: var(--rail-size);
+    padding-inline: 2px;
+  }
+  .st-scroll__thumb { position: relative; flex: 1; }
+  .st-scroll__thumb[data-state="hidden"] { visibility: hidden; }
+  .st-scroll__rail::before, .st-scroll__thumb::before {
+    position: absolute;
+    border-radius: 999px;
+    content: '';
+    pointer-events: none;
+  }
+  .st-scroll__rail::before { inset: var(--track-inset); background: var(--track-fill); }
+  .st-scroll__thumb::before { inset: var(--thumb-inset); background: var(--thumb-fill); }
+
+  .st-scroll[data-variant="dot-track"] .st-scroll__rail {
+    --track-fill: radial-gradient(circle, var(--thumb) .8px, transparent 1px) center / 4px 4px;
+  }
+  .st-scroll[data-variant="glow-pill"] .st-scroll__rail {
+    --thumb-fill: var(--st-scroll-thumb, var(--st-accent));
+    --thumb-width: 6px;
+  }
+  .st-scroll[data-variant="bracket-thumb"] .st-scroll__rail {
+    --thumb-fill: linear-gradient(var(--along), var(--thumb) 0 2px, transparent 2px calc(100% - 2px),
+      var(--thumb) calc(100% - 2px)), linear-gradient(var(--across), var(--thumb) 2px, transparent 2px);
+  }
+  .st-scroll[data-variant="ink-line"] .st-scroll__rail {
+    --track-fill: transparent;
+    --thumb-width: 3px;
+  }
+  .st-scroll[data-variant="segment-track"] .st-scroll__rail {
+    --track-fill: repeating-linear-gradient(var(--along), var(--track) 0 12px, transparent 12px 15px);
+  }
+  .st-scroll[data-variant="notch-bar"] .st-scroll__rail {
+    --thumb-fill: repeating-linear-gradient(var(--along), var(--thumb) 0 7px, transparent 7px 9px);
+  }
+  .st-scroll[data-variant="ghost-rail"] .st-scroll__rail:not(:hover):not(:active) {
+    --track-fill: transparent;
+    --thumb-fill: color-mix(in srgb, var(--thumb) 60%, transparent);
+  }
+  .st-scroll__rail:active { --thumb: var(--st-scroll-thumb, var(--st-accent)); }
+  @media (pointer: coarse) {
+    .st-scroll { --rail-size: 24px; }
+  }
+}

@@ -1,0 +1,173 @@
+@layer components {
+  .st-dialog {
+    --st-dialog-gap: 8px;
+    --st-dialog-radius: clamp(0px, var(--st-radius), 9px);
+    --st-dialog-well-radius: clamp(0px, var(--st-radius), 6px);
+    --st-dialog-cut: clamp(52px, 16vw, 66px);
+    isolation: isolate;
+    min-width: 0;
+    max-height: calc(100vh - 24px);
+    max-height: calc(var(--mobile-visual-viewport-height, 100dvh) - 24px - var(--safe-area-inset-top, env(safe-area-inset-top, 0px)) - var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px)));
+    color: var(--st-text);
+  }
+
+  .st-dialog[data-fullscreen] {
+    --st-dialog-radius: 0px;
+    max-height: none;
+    padding-block: max(var(--st-dialog-gap), var(--safe-area-inset-top, env(safe-area-inset-top, 0px))) max(var(--st-dialog-gap), var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px)));
+    overflow: hidden;
+  }
+  .st-dialog[data-fullscreen] > :is(.st-dialog__header, .st-dialog__well, .st-dialog__footer) {
+    width: 100%;
+    max-width: 750px;
+    margin-inline: auto;
+    container-type: inline-size;
+  }
+
+  /* Cut only the frame so content and focus rings can cross its edges. */
+  .st-dialog::before {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    border-radius: var(--st-dialog-radius);
+    background: var(--st-raised);
+    pointer-events: none;
+    content: '';
+  }
+  .st-dialog > .st-dialog__texture {
+    --st-texture-intensity: var(--st-dialog-texture-intensity, .06);
+    z-index: -1;
+    border-radius: var(--st-dialog-radius);
+  }
+  .st-dialog-scrim {
+    --st-dialog-scrim: linear-gradient(rgb(0 0 0 / 48%), rgb(0 0 0 / 56%));
+  }
+
+  .st-dialog__header, .st-dialog__well, .st-dialog__footer {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .st-dialog__header, .st-dialog__well {
+    border-radius: var(--st-dialog-well-radius);
+    background: var(--st-panel);
+  }
+  .st-dialog__header {
+    position: relative;
+    z-index: 1;
+    flex: none;
+    align-content: center;
+    min-height: 50px;
+    padding: 12px 16px;
+  }
+  .st-dialog__header .st-heading__title::before { content: none; }
+  .st-dialog__heading { display: flex; align-items: center; gap: 10px; }
+  .st-dialog__well {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    min-height: 0;
+    padding-block: 10px;
+  }
+  .st-dialog__well > .st-scroll { flex: 1 1 auto; }
+  .st-dialog__body { padding-inline: 16px; }
+  .st-dialog__body--fixed { display: flex; flex: 1 1 auto; flex-direction: column; min-height: 0; }
+  .st-dialog__title { min-width: 0; margin: 0; font-size: 1.125rem; font-weight: 700; line-height: 1.4; }
+  .st-dialog__description { margin: 0; color: var(--st-muted); font-size: .875rem; line-height: 1.65; }
+  .st-dialog__description:not(:last-child) { margin-bottom: 12px; }
+  .st-dialog__footer {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 8px;
+    border-radius: var(--st-dialog-well-radius);
+  }
+  .st-dialog__footer > .st-button { flex: 1 1 6rem; }
+  .st-dialog__footer .st-group-key__label { white-space: normal; }
+  .st-dialog__header[tabindex='-1']:focus { outline: none; }
+
+  .st-dialog__close {
+    position: absolute;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    border: 7px solid var(--st-raised);
+    border-radius: 50%;
+    background: var(--st-panel);
+    color: var(--st-muted);
+    font-size: 13px;
+    line-height: 1;
+    cursor: pointer;
+  }
+  .st-dialog__close:hover { color: var(--st-text); }
+  .st-dialog__close:focus-visible { outline: 2px solid var(--st-accent); outline-offset: -5px; }
+
+  .st-dialog[data-layout="plain"][data-closable] > .st-dialog__header { padding-inline-end: 68px; }
+  .st-dialog[data-layout="plain"][data-closable] .st-dialog__body { padding-top: 14px; }
+  .st-dialog[data-layout="plain"] > .st-dialog__header > .st-dialog__close {
+    right: 8px;
+    top: calc(100% + var(--st-dialog-gap) / 2);
+    transform: translateY(-50%);
+  }
+
+  /* The three mask tiles cut just the upper right, independent of the frame size. */
+  .st-dialog[data-layout="cut-corner"]::before,
+  .st-dialog[data-layout="cut-corner"] > .st-dialog__texture {
+    mask:
+      linear-gradient(#000 0 0) left / calc(100% - var(--st-dialog-cut) + 1px) 100% no-repeat,
+      linear-gradient(#000 0 0) bottom / 100% calc(100% - var(--st-dialog-cut) + 1px) no-repeat,
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M0 0Q3 0 6 3L61 58Q64 61 64 64H0Z'/%3E%3C/svg%3E") top right / var(--st-dialog-cut) var(--st-dialog-cut) no-repeat;
+  }
+  .st-dialog[data-layout="cut-corner"] > .st-dialog__header {
+    min-height: calc(var(--st-dialog-cut) - var(--st-dialog-gap));
+    padding-inline-end: var(--st-dialog-cut);
+    background: transparent;
+  }
+  .st-dialog[data-layout="cut-corner"] > .st-dialog__header > .st-dialog__close {
+    top: calc(-1 * var(--st-dialog-gap));
+    right: calc(-1 * var(--st-dialog-gap));
+    width: var(--st-dialog-cut);
+    height: var(--st-dialog-cut);
+    border-color: var(--st-panel);
+    background: var(--st-raised);
+  }
+
+  /* Extend the shoulder through the gap to meet the body when the title wraps. */
+  .st-dialog[data-layout="stepped"] > .st-dialog__header {
+    --shoulder-width: min(33%, 136px);
+    min-height: 36px;
+    padding: 6px calc(var(--shoulder-width) + 8px) 0 16px;
+    background: transparent;
+  }
+  .st-dialog[data-layout="stepped"] > .st-dialog__header::after {
+    position: absolute;
+    inset: 0 0 calc(-1 * var(--st-dialog-gap) - 1px) auto;
+    width: var(--shoulder-width);
+    background: var(--st-panel);
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 44' preserveAspectRatio='none'%3E%3Cpath d='M0 44Q3 44 6 41L44 3Q47 0 50 0H114Q120 0 120 6V44Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+    content: '';
+    pointer-events: none;
+  }
+  .st-dialog[data-layout="stepped"] > .st-dialog__well { border-top-right-radius: 0; }
+  .st-dialog[data-layout="stepped"][data-closable] > .st-dialog__header { min-height: 44px; }
+  .st-dialog[data-layout="stepped"] > .st-dialog__header > .st-dialog__close {
+    right: 0;
+    top: 0;
+    width: 44px;
+    height: 44px;
+    border: 0;
+  }
+}
+
+@layer components {
+  @media (prefers-reduced-motion: no-preference) {
+    .st-dialog[data-state="open"], .st-dialog-scrim[data-state="open"] { animation: st-dialog-fade-in 150ms ease-out; }
+    .st-dialog[data-state="closed"], .st-dialog-scrim[data-state="closed"] { animation: st-dialog-fade-out 120ms ease-in; }
+  }
+  @keyframes st-dialog-fade-in { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes st-dialog-fade-out { from { opacity: 1; } to { opacity: 0; } }
+}
