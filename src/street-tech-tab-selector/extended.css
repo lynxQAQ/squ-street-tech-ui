@@ -1,0 +1,194 @@
+@layer components {
+  [data-variant='chip-switch'] .st-tabs__tab { --tab-radius: 999px; }
+  [data-variant='chip-switch'] .st-tabs__tab[data-state='active'] {
+    --tab-face: var(--st-text);
+    --tab-edge: transparent;
+    color: var(--st-bg);
+  }
+  [data-variant='card-tab'] .st-tabs__tab {
+    flex-direction: column;
+    min-height: calc(var(--tab-height) * 1.4);
+    min-width: calc(var(--tab-height) * 1.85);
+  }
+  [data-variant='card-tab'] .st-tabs__tab[data-state='active'] {
+    --tab-face: var(--st-panel);
+    color: var(--st-accent);
+  }
+
+  [data-variant='bracket-tab'] .st-tabs__plate { border-color: transparent; }
+  [data-variant='bracket-tab'] .st-tabs__tab[data-state='active']::before,
+  [data-variant='bracket-tab'] .st-tabs__tab[data-state='active']::after {
+    position: absolute;
+    inset-block: 22%;
+    width: .4em;
+    border-block: 2px solid var(--st-accent);
+    content: '';
+  }
+  [data-variant='bracket-tab'] .st-tabs__tab::before {
+    inset-inline-start: .25em;
+    border-inline-start: 2px solid var(--st-accent);
+    border-radius: .3em 0 0 .3em;
+  }
+  [data-variant='bracket-tab'] .st-tabs__tab::after {
+    inset-inline-end: .25em;
+    border-inline-end: 2px solid var(--st-accent);
+    border-radius: 0 .3em .3em 0;
+  }
+
+  [data-variant='step-switch'] .st-tabs__tab {
+    --tab-face: var(--st-panel);
+    gap: .5em;
+  }
+  .st-tabs__step {
+    display: inline-grid;
+    place-items: center;
+    min-width: 1.5em;
+    height: 1.5em;
+    border-radius: 50%;
+    background: var(--st-raised);
+    font-size: .8em;
+    font-variant-numeric: tabular-nums;
+  }
+  [data-state='active'] > .st-tabs__step {
+    background: var(--st-accent);
+    color: var(--st-on-accent);
+  }
+
+  /* Let a page make its tab list sticky independently of the panels. */
+  [data-variant='section-card'] { display: contents; }
+  [data-variant='section-card'] .st-tabs__list {
+    display: grid;
+    grid-auto-columns: minmax(0, 1fr);
+    grid-auto-flow: column;
+  }
+  [data-variant='section-card'] .st-tabs__tab {
+    --tab-radius: var(--st-tabs-card-radius, 4px);
+    --tab-edge: var(--st-text);
+    display: grid;
+    grid-template-areas:
+      'label label'
+      'index icon';
+    grid-template-columns: minmax(0, 1fr) auto;
+    justify-content: stretch;
+    align-content: center;
+    gap: 5px;
+    min-width: 0;
+    min-height: var(--st-tabs-height, 64px);
+    padding: 10px;
+    color: var(--st-text);
+    font-size: .875rem;
+    font-weight: 400;
+    line-height: 1.4;
+    text-align: start;
+    white-space: normal;
+  }
+  [data-variant='section-card'] .st-tabs__plate {
+    background: var(--tab-face, transparent);
+    box-shadow: none;
+  }
+  [data-variant='section-card'] .st-tabs__tab[data-state='active'] {
+    --tab-face: var(--st-text);
+    color: var(--st-bg);
+  }
+  [data-variant='section-card'] .st-tabs__label { grid-area: label; overflow-wrap: anywhere; }
+  [data-variant='section-card'] .st-tabs__index {
+    grid-area: index;
+    font-family: var(--font-mono, monospace);
+    font-size: .75rem;
+    line-height: 1;
+  }
+  [data-variant='section-card'] .st-tabs__icon {
+    grid-area: icon;
+    --tab-icon-size: 20px;
+    line-height: 1;
+  }
+  @media (hover: hover) {
+    [data-variant='section-card'] .st-tabs__tab[data-state='inactive']:enabled:hover {
+      --tab-face: color-mix(in srgb, var(--st-text) 10%, transparent);
+    }
+  }
+
+  [data-variant='side-nav'] { flex: none; max-width: 55%; }
+  [data-variant='side-nav'] .st-tabs__list {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+    padding: 4px;
+    border-radius: calc(var(--st-radius) + 4px);
+    background: var(--st-bg);
+  }
+  [data-variant='side-nav'] .st-tabs__tab {
+    justify-content: flex-start;
+    padding-inline: .8em;
+  }
+  [data-variant='side-nav'] .st-tabs__label {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  [data-variant='side-nav'] .st-tabs__tab[data-state='inactive'] .st-tabs__plate { opacity: 0; }
+  [data-variant='side-nav'] .st-tabs__tab[data-state='active'] {
+    --tab-face: var(--st-accent);
+    color: var(--st-on-accent);
+  }
+
+  .st-tabs[data-tab-style='side-menu'] {
+    display: block;
+  }
+
+  [data-variant='side-menu'] {
+    padding: 0;
+  }
+
+  [data-variant='side-menu'] .st-tabs__list {
+    display: flex;
+    flex-direction: column;
+    padding: 15px;
+    border-radius: 6px;
+    background: repeating-linear-gradient(
+      -55deg,
+      transparent 0 4px,
+      color-mix(in srgb, var(--st-text) 1%, transparent) 4px 5px
+    ), var(--st-raised);
+  }
+
+  [data-variant='side-menu'] .st-tabs__tab {
+    --tab-radius: 5px;
+    --tab-icon-size: 1.4em;
+    justify-content: flex-start;
+    gap: 12px;
+    min-width: 0;
+    padding-inline: 12px;
+  }
+
+  [data-variant='side-menu'] .st-tabs__label { overflow: hidden; text-overflow: ellipsis; }
+  [data-variant='side-menu'] .st-tabs__plate { display: none; }
+  [data-variant='side-menu'] .st-tabs__tab[data-state='active'] {
+    background: var(--st-panel);
+    color: var(--st-accent);
+  }
+  [data-variant='side-menu'] .st-tabs__tab:disabled { opacity: .7; }
+
+  [data-variant='icon-segment'] .st-tabs__tab { flex-direction: column; gap: 2px; padding-block: .25em; }
+  [data-variant='badge-tab'] .st-tabs__list { padding-block-start: .55em; }
+  [data-variant='badge-tab'] .st-tabs__tab { min-width: calc(var(--tab-height) * 1.75); }
+  [data-variant='badge-tab'] .st-tabs__badge {
+    position: absolute;
+    inset: -.5em 2px auto auto;
+    padding-inline: .55em;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    background: var(--st-text);
+    color: var(--st-bg);
+  }
+  [data-variant='badge-tab'] .st-tabs__tab[data-state='active'] .st-tabs__badge {
+    background: var(--st-accent);
+    color: var(--st-on-accent);
+  }
+  [data-variant='ghost-segment'] .st-tabs__indicator {
+    --tab-face: var(--st-raised);
+    --tab-edge: var(--st-line);
+  }
+  [data-variant='ghost-segment'] .st-tabs__tab[data-state='active'] { color: var(--st-accent); }
+}

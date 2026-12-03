@@ -1,0 +1,6 @@
+export type StButtonVariant = 'primary' | 'secondary' | 'outline' | 'ghost' | 'link'
+  | 'icon-top' | 'icon-left' | 'showcase' | 'pure' | 'graffiti' | 'outstanding' | 'progress' | 'launch'
+export type StButtonTone = 'default' | 'danger' | 'warning' | 'success'
+export type StButtonSize = 'xs' | 'sm' | 'compact' | 'md' | 'lg' | 'xl' | '2xl'
+export type StHoldButtonVariant = 'knob' | 'ring'
+export type StMiniButtonVariant = 'key' | 'tag' | 'dot'

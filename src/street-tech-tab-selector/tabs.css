@@ -1,0 +1,188 @@
+@layer components {
+  .st-tabs {
+    --tab-size: var(--st-height-md);
+    --tab-height: var(--st-tabs-height, var(--tab-size));
+    --tab-padding: .95em;
+    --tab-ink: color-mix(in srgb, var(--st-text) 86%, var(--st-muted));
+    min-width: 0;
+    font-size: .9375rem;
+  }
+
+  .st-tabs[data-size='xs'] { --tab-size: var(--st-height-xs); font-size: .75rem; }
+  .st-tabs[data-size='sm'] { --tab-size: var(--st-height-sm); font-size: .8125rem; }
+  .st-tabs[data-size='lg'] { --tab-size: var(--st-height-lg); font-size: 1rem; }
+  .st-tabs__scroll {
+    min-width: 0;
+    max-width: 100%;
+    overflow-x: auto;
+    padding: 8px 6px;
+  }
+  .st-tabs__list {
+    position: relative;
+    isolation: isolate;
+    display: inline-flex;
+    align-items: stretch;
+    gap: 5px;
+    vertical-align: top;
+  }
+  .st-tabs__track {
+    position: absolute;
+    inset: var(--track-padding, 0);
+    z-index: -1;
+    pointer-events: none;
+  }
+  .st-tabs__track[data-disabled] { opacity: .42; }
+  .st-tabs__indicator {
+    position: absolute;
+    inset-block: 0;
+    left: 0;
+    width: var(--reka-tabs-indicator-size);
+    /* Reka measures offsetLeft from the list's padding edge. */
+    transform: translateX(calc(var(--reka-tabs-indicator-position) - var(--track-padding, 0px)));
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .st-tabs__indicator {
+      transition: transform 240ms cubic-bezier(.22, .8, .25, 1), width 240ms cubic-bezier(.22, .8, .25, 1);
+    }
+    .st-tabs__list:has(> .st-tabs__track) .st-tabs__tab { transition: color 180ms ease; }
+  }
+  .st-tabs__tab {
+    position: relative;
+    isolation: isolate;
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    gap: .4em;
+    min-height: var(--tab-height);
+    padding-inline: var(--tab-padding);
+    border: 0;
+    background: transparent;
+    color: var(--tab-ink);
+    font: inherit;
+    font-weight: 800;
+    line-height: 1.15;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  .st-tabs__tab[data-state='active'] { --tab-ink: var(--st-text); }
+  .st-tabs__icon { display: inline-flex; align-items: center; font-size: var(--st-tab-icon-size, var(--tab-icon-size, 1.22em)); }
+  .st-tabs__icon :deep(.iconfont) { font-size: inherit; }
+  .st-tabs__icon :deep(:where(.iconfont, svg, [role='img'])) {
+    font-weight: var(--st-tab-icon-weight, 400);
+  }
+  .st-tabs__tab:disabled { opacity: .42; cursor: default; }
+  .st-tabs__tab:focus-visible, .st-tabs__panel:focus-visible {
+    z-index: 1;
+    outline: 2px solid var(--st-accent);
+    outline-offset: 2px;
+  }
+  .st-tabs__badge {
+    padding: .12em .48em;
+    border-radius: 99px;
+    background: var(--st-raised);
+    color: var(--st-text);
+    font-size: .72em;
+    line-height: 1.25;
+    font-variant-numeric: tabular-nums;
+  }
+  .st-tabs__panel { min-width: 0; }
+  .st-tabs[data-orientation='vertical'] { display: flex; align-items: flex-start; }
+  .st-tabs[data-orientation='vertical'] > .st-tabs__panel { flex: 1; }
+
+  .st-tabs__plate {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    border: var(--st-line-width) solid var(--tab-edge, var(--st-edge));
+    border-radius: var(--tab-radius, var(--st-radius));
+    background: var(--tab-face, var(--st-key-fill));
+    box-shadow: var(--st-key-light);
+    pointer-events: none;
+  }
+  .st-tabs__tab { border-radius: var(--tab-radius, var(--st-radius)); }
+  .st-tabs__tab[data-state='active'] {
+    --tab-edge: var(--st-accent);
+  }
+  [data-variant='edge-frame'] .st-tabs__tab {
+    flex-direction: column;
+    gap: 2px;
+    min-width: calc(var(--tab-height) * 1.9);
+    padding-block: .35em;
+  }
+  [data-variant='edge-frame'] [data-state='active'] .st-tabs__icon { color: var(--st-accent); }
+
+  :is([data-variant='segment-pill'], [data-variant='icon-segment'], [data-variant='ghost-segment']) .st-tabs__list {
+    --track-padding: 3px;
+    gap: 2px;
+    padding: var(--track-padding);
+    border: var(--st-line-width) solid var(--st-edge);
+    border-radius: calc(var(--st-radius) + var(--track-padding));
+    background: var(--st-bg);
+  }
+  :is([data-variant='segment-pill'], [data-variant='icon-segment']) .st-tabs__list {
+    --tab-radius: 999px;
+    border-radius: 999px;
+  }
+  :is([data-variant='segment-pill'], [data-variant='icon-segment']) .st-tabs__indicator {
+    --tab-face: var(--st-accent);
+    --tab-edge: transparent;
+  }
+  :is([data-variant='segment-pill'], [data-variant='icon-segment']) .st-tabs__tab[data-state='active'] {
+    color: var(--st-on-accent);
+  }
+  [data-variant='neon-block'] .st-tabs__tab {
+    --tab-radius: calc(var(--st-radius) * .7);
+    min-width: calc(var(--tab-height) * 2);
+  }
+  :is([data-variant='neon-block'], [data-variant='slash-tab']) .st-tabs__tab[data-state='active'] {
+    --tab-face: var(--st-accent);
+    color: var(--st-on-accent);
+  }
+  [data-variant='slash-tab'] .st-tabs__list { padding-inline: 3px; }
+  [data-variant='slash-tab'] .st-tabs__plate { transform: skewX(-9deg); }
+  :is([data-variant='underline-bar'], [data-variant='rail-tab']) .st-tabs__list {
+    gap: 2px;
+    border-bottom: var(--st-line-width) solid var(--st-line);
+  }
+  :is([data-variant='underline-bar'], [data-variant='rail-tab']) .st-tabs__tab[data-state='active'] {
+    --tab-ink: var(--st-accent);
+  }
+  :is([data-variant='underline-bar'], [data-variant='rail-tab']) .st-tabs__indicator::after {
+    position: absolute;
+    inset: auto .75em -1px;
+    height: 3px;
+    border-radius: 999px;
+    background: var(--st-accent);
+    content: '';
+  }
+  [data-variant='rail-tab'] .st-tabs__list { border-bottom: 0; }
+  [data-variant='rail-tab'] .st-tabs__tab::after {
+    position: absolute;
+    inset-block-end: 0;
+    border-radius: 999px;
+    width: 5px;
+    height: 5px;
+    background: var(--st-line);
+    content: '';
+  }
+  [data-variant='rail-tab'] .st-tabs__tab[data-state='active']::after { opacity: 0; }
+  [data-variant='rail-tab'] .st-tabs__indicator::after {
+    inset: auto 27% 0;
+    height: 5px;
+  }
+  @media (hover: hover) {
+    .st-tabs__tab[data-state='inactive']:enabled:hover { color: var(--st-text); --tab-edge: var(--st-line-bright); }
+  }
+  @media (pointer: coarse) {
+    .st-tabs__tab { min-height: max(44px, var(--tab-height)); }
+  }
+  @media (forced-colors: active) {
+    .st-tabs__tab[data-state='active'] { outline: 2px solid Highlight; outline-offset: -3px; }
+  }
+}
+
+/* The icon font sets its own size outside the component layer. */
+:is([data-variant='route-strip'], [data-variant='section-card']) .st-tabs__icon :deep(.iconfont) {
+  font-size: inherit;
+}

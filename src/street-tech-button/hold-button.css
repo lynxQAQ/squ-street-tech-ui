@@ -1,0 +1,98 @@
+@layer components {
+  .st-hold {
+    position: relative;
+    display: inline-grid;
+    flex: none;
+    width: var(--st-hold-size, 58px);
+    aspect-ratio: 1;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    vertical-align: middle;
+    color: var(--st-text);
+    background: var(--st-edge);
+    box-shadow: var(--st-shadow);
+    cursor: pointer;
+    user-select: none;
+    touch-action: none;
+    -webkit-touch-callout: none;
+  }
+  .st-hold:disabled { opacity: .46; cursor: not-allowed; }
+  .st-hold:focus-visible { outline: 2px solid var(--st-accent); outline-offset: 4px; }
+  .st-hold__race {
+    position: absolute;
+    inset: 2px;
+    isolation: isolate;
+    border-radius: inherit;
+    background: var(--st-panel);
+    pointer-events: none;
+  }
+  .st-hold__meter, .st-hold__scale, .st-hold__cap, .st-hold__rotor, .st-hold__stamp {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+  }
+  .st-hold__meter {
+    width: 100%;
+    height: 100%;
+    fill: none;
+    stroke: var(--st-accent);
+    stroke-width: 4;
+    stroke-linecap: round;
+    stroke-dasharray: 100;
+    stroke-dashoffset: 100;
+  }
+  .st-hold__track {
+    stroke: var(--st-edge);
+    stroke-dasharray: none;
+  }
+  .st-hold[data-state="idle"] .st-hold__progress { visibility: hidden; }
+  .st-hold[data-state="holding"] .st-hold__progress {
+    animation: st-hold-charge var(--st-hold-duration) linear both;
+  }
+  .st-hold[data-state="complete"] .st-hold__progress { stroke-dashoffset: 0; }
+  .st-hold__cap {
+    inset: 14.5%;
+    background: var(--st-key-fill);
+    box-shadow: var(--st-key-light);
+  }
+  .st-hold__stamp {
+    display: grid;
+    place-items: center;
+    font-size: calc(var(--st-hold-size, 58px) * .34);
+    line-height: 1;
+  }
+  .st-hold__stamp .iconfont { font-size: inherit; }
+  .st-hold__stamp :where(.iconfont, svg, [role="img"]) {
+    font-weight: var(--st-hold-icon-weight, 400);
+  }
+  .st-hold:not(:disabled):is(:hover, :focus-visible) .st-hold__cap { filter: brightness(1.12); }
+  .st-hold[data-state="complete"] .st-hold__stamp { color: var(--st-accent); }
+  .st-hold[data-variant="knob"] .st-hold__meter { stroke-width: 5; }
+  .st-hold__scale {
+    inset: 4%;
+    background: repeating-conic-gradient(from -2deg, var(--st-panel) 0deg 3deg, transparent 3deg 45deg);
+    mask: radial-gradient(closest-side, transparent 81%, black 83% 97%, transparent 99%);
+  }
+  .st-hold[data-variant="knob"] .st-hold__cap { inset: 17%; }
+  .st-hold__rotor {
+    inset: 16%;
+    transform: rotate(-120deg);
+  }
+  .st-hold__rotor::before {
+    content: '';
+    position: absolute;
+    inset: 2% 46% 81%;
+    border-radius: 999px;
+    background: var(--st-muted);
+  }
+  .st-hold[data-state="holding"] .st-hold__rotor {
+    animation: st-hold-turn var(--st-hold-duration) linear both;
+  }
+  .st-hold[data-state="complete"] .st-hold__rotor { transform: rotate(120deg); }
+  @keyframes st-hold-charge { to { stroke-dashoffset: 0; } }
+  @keyframes st-hold-turn { to { transform: rotate(120deg); } }
+  @media (prefers-reduced-motion: reduce) {
+    .st-hold[data-state] .st-hold__rotor { animation: none; transform: rotate(-120deg); }
+  }
+}

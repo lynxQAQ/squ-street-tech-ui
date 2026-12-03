@@ -1,0 +1,62 @@
+name: Build and verify
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm type-check
+      - run: pnpm test:unit
+      - run: pnpm build-storybook
+      - run: pnpm pack:local
+      - name: Verify the packed library with npm, pnpm and Yarn
+        shell: bash
+        run: |
+          archives=(artifacts/*.tgz)
+          archive="$(realpath "${archives[0]}")"
+          example="$PWD/examples/installed"
+          for manager in npm pnpm yarn; do
+            consumer="$(mktemp -d)"
+            cp "$example"/{*.vue,*.ts,index.html,package.json,tsconfig.json,pnpm-workspace.yaml,.yarnrc.yml} "$consumer/"
+            cp "$archive" "$consumer/"
+            (
+              cd "$consumer"
+              npm pkg set "dependencies.squ-street-tech-ui=file:./${archive##*/}"
+              runner=("$manager")
+              if [[ "$manager" == yarn ]]; then
+                runner=(npm exec --yes --package=@yarnpkg/cli-dist@4.19.0 -- yarn)
+                "${runner[@]}" install --no-immutable
+              else
+                "${runner[@]}" install
+              fi
+              "${runner[@]}" run type-check
+              "${runner[@]}" run build
+            )
+          done
+      - uses: actions/upload-artifact@v7
+        with:
+          name: storybook
+          path: storybook-static/
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v7
+        with:
+          name: npm-package
+          path: artifacts/*.tgz
+          if-no-files-found: error

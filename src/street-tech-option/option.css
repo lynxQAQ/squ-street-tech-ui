@@ -1,0 +1,151 @@
+@layer components {
+  /* Option paints underneath its label, including when composed onto a menu item or link. */
+  .st-option {
+    --row-accent: var(--st-accent);
+    --row-idle: color-mix(in srgb, var(--st-text) 76%, var(--st-muted));
+    --row-ink: var(--row-idle);
+    --row-wash: 0;
+    --row-mark: 0;
+    --row-title-weight: 500;
+    --row-shape: var(--row-custom-shape, inset(0 round var(--option-radius, var(--st-radius))));
+    --row-print: radial-gradient(circle, currentColor .7px, transparent 1px) 0 0 / 4px 4px;
+    --cut: min(var(--st-cut), .55em);
+    position: relative;
+    isolation: isolate;
+    color: var(--row-ink);
+  }
+  .st-option--button {
+    display: flex;
+    width: 100%;
+    min-height: var(--st-height-md);
+    align-items: center;
+    gap: 10px;
+    padding-block: 6px;
+    padding-inline: 12px var(--option-end-padding, 12px);
+    border: 0;
+    border-radius: var(--option-radius, var(--st-radius));
+    background: transparent;
+    text-align: start;
+    font-size: .875rem;
+    cursor: pointer;
+  }
+  .st-option--button:focus-visible { outline: 2px solid var(--st-accent); outline-offset: 2px; }
+  .st-option--button:disabled { color: var(--st-muted); opacity: .65; cursor: default; }
+  .st-option[data-print="stripes"] { --row-print: repeating-linear-gradient(-55deg, transparent 0 4px, currentColor 4px 5px); }
+  .st-option[data-print="both"] {
+    --row-print: radial-gradient(circle, currentColor .7px, transparent 1px) 0 0 / 4px 4px,
+      repeating-linear-gradient(-55deg, transparent 0 8px, currentColor 8px 9px);
+  }
+  .st-option::before, .st-option::after {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: 1px 0;
+    pointer-events: none;
+    transition: opacity 110ms ease-out;
+  }
+  .st-option::before {
+    opacity: var(--row-wash);
+    clip-path: var(--row-shape);
+    background: var(--row-accent);
+  }
+  .st-option::after {
+    opacity: var(--row-mark);
+    background: var(--row-accent);
+  }
+  .st-option:is([data-highlighted], [data-option-highlighted], :focus-visible,
+    :where([aria-haspopup="menu"])[aria-expanded="true"]):not(:disabled, [data-disabled], [aria-disabled="true"]) {
+    --row-wash: var(--hover-wash, .1);
+    --row-mark: .52;
+    --row-ink: var(--row-hover-ink, var(--st-text));
+  }
+  @media (hover: hover) {
+    .st-option:where(button, a[href]):not([role^="menuitem"], :disabled, [aria-disabled="true"]):hover {
+      --row-wash: var(--hover-wash, .1);
+      --row-mark: .52;
+      --row-ink: var(--row-hover-ink, var(--st-text));
+    }
+  }
+  .st-option:is([aria-current="true"], [aria-current="page"], [aria-checked="true"], [aria-selected="true"], [aria-pressed="true"], [data-option-selected]):not([data-disabled], :disabled, [aria-disabled="true"]) {
+    --row-wash: var(--selected-wash, .16);
+    --row-mark: 1;
+    --row-title-weight: 700;
+    --row-ink: var(--row-selected-ink, var(--st-text));
+    font-weight: 700;
+  }
+  .st-option[data-tone="danger"] {
+    --row-idle: var(--st-danger);
+    --row-hover-ink: var(--st-danger);
+    --row-accent: var(--st-danger);
+  }
+
+  .st-option[data-item-variant="accent-bar"]::after {
+    inset-inline: 3px auto;
+    inset-block: 22%;
+    width: 3px;
+    border-radius: 999px;
+  }
+  .st-option[data-item-variant="ink-underline"]::after {
+    inset: auto auto 3px 12px;
+    width: min(38%, 4.5rem);
+    height: 3px;
+    border-radius: 999px;
+    transform: rotate(-2deg);
+    transform-origin: left;
+  }
+  .st-option:is([data-item-variant="diagonal-block"], [data-item-variant="tag-pill"]) {
+    --row-selected-ink: var(--st-on-accent);
+    --selected-wash: 1;
+  }
+  .st-option:is([data-item-variant="diagonal-block"], [data-item-variant="dot-texture"])::after {
+    clip-path: var(--row-shape);
+    color: var(--row-ink);
+    background: var(--row-print);
+    mask-image: linear-gradient(112deg, transparent 70%, black);
+    opacity: calc(var(--row-mark) * .25);
+  }
+  .st-option[data-item-variant="diagonal-block"]::before,
+  .st-option[data-item-variant="diagonal-block"]::after {
+    inset-inline: 2px;
+    transform: skewX(-6deg);
+  }
+  .st-option[data-print="none"]:is([data-item-variant="diagonal-block"], [data-item-variant="dot-texture"])::after,
+  .st-option[data-item-variant="tag-pill"]::after,
+  .st-option[data-item-variant="text-emphasis"]::before,
+  .st-option[data-item-variant="text-emphasis"]::after,
+  .st-option[data-item-variant="glass-soft"]::after { content: none; }
+  .st-option[data-item-variant="tag-pill"] { --option-radius: 999px; }
+  .st-option[data-item-variant="text-emphasis"] {
+    --row-hover-ink: var(--row-accent);
+    --row-selected-ink: var(--row-accent);
+  }
+  .st-option[data-item-variant="graffiti-stamp"] { --option-end-padding: 36px; }
+  .st-option[data-item-variant="graffiti-stamp"]::after {
+    inset: auto 12px 11px auto;
+    width: 14px;
+    height: 7px;
+    border-inline: 4px solid var(--row-accent);
+    border-radius: 2px;
+    background: transparent;
+    transform: skewX(-24deg);
+  }
+  .st-option[data-item-variant="glass-soft"]::before {
+    background: color-mix(in srgb, var(--row-accent) 30%, var(--st-face));
+    box-shadow: var(--st-key-light);
+  }
+  .st-option[data-item-variant="glass-soft"] { --selected-wash: .75; }
+  @media (pointer: coarse) {
+    .st-option--button { min-height: max(44px, var(--st-height-md)); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .st-option::before, .st-option::after { transition: none; }
+  }
+  @media (forced-colors: active) {
+    .st-option:is([aria-current="true"], [aria-current="page"], [aria-checked="true"], [aria-selected="true"], [aria-pressed="true"], [data-option-selected]) {
+      outline: 2px solid Highlight;
+      outline-offset: -2px;
+    }
+    .st-option:is([data-highlighted], [data-option-highlighted], :focus-visible) { text-decoration: underline; }
+  }
+}

@@ -1,0 +1,34 @@
+.st-stripe-rail {
+  --stripe-angle: 115deg;
+}
+.st-stripe-rail[data-slot='slider'] {
+  cursor: pointer;
+}
+.st-stripe-rail [data-slot='slider-track'] {
+  height: 12px;
+  border-radius: 999px;
+  background: var(--st-edge);
+}
+.st-stripe-rail [data-slot='slider-range'] {
+  background: repeating-linear-gradient(var(--stripe-angle), transparent 0 26px,
+    color-mix(in srgb, var(--st-on-accent) 14%, transparent) 26px 28px),
+    color-mix(in srgb, var(--st-accent) 66%, var(--st-muted));
+}
+.st-stripe-rail [data-slot='slider-thumb'] {
+  width: 10px;
+  height: 20px;
+  border: 2px solid var(--st-panel);
+  border-radius: 999px;
+  background: var(--st-text);
+  box-shadow: var(--st-shadow);
+  cursor: grab;
+}
+.st-stripe-rail[data-orientation='vertical'] { --stripe-angle: 25deg; }
+.st-stripe-rail[data-orientation='vertical'] [data-slot='slider-track'] {
+  width: 12px;
+  height: 100%;
+}
+.st-stripe-rail[data-orientation='vertical'] [data-slot='slider-thumb'] {
+  width: 20px;
+  height: 10px;
+}
